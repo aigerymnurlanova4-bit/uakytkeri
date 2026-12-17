@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Түсіндір де тап</title>
+<meta name="claude:search" content="Қазақша командалық сөз ойыны, Alias пен Taboo сияқты. Математика терминін тыйым салынған сөздерсіз 60 секундта түсіндіріп, ұпай жинайды.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ff6b4a;--card:#fff;--ink:#2b1210;--bad:#c4183c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#5a1d12;--card:#2b1210;--ink:#fff1ec;--bad:#ff8fa3}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#5a1d12;--card:#2b1210;--ink:#fff1ec;--bad:#ff8fa3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Noto Sans',system-ui,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:16px 12px}
+section{background:var(--card);border-radius:24px;padding:22px 14px;min-height:300px}
+#w{font:800 1.7rem/1.3 Unbounded,sans-serif;overflow-wrap:anywhere}
+#no{color:var(--bad);font-weight:700;white-space:pre-line}
+#t{font:800 2rem Unbounded,sans-serif}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:16px 22px;margin:8px 4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div id="t" aria-live="polite">60</div>
+<div id="w">Түсіндір де тап</div>
+<p id="no">Телефон тек түсіндірушіде болады.
+Тыйым сөздерді, түбірлес сөздерді және ымды қолдануға болмайды.</p>
+</section>
+<div id="play" hidden><button id="yes">✅ Тапты +1</button><button id="skip">⏭ Өткізу</button></div>
+<button id="go">▶ Раундты бастау</button>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const C=[['Логарифм','дәреже, негіз, lg'],['Синус','бұрыш, косинус, катет'],['Тангенс','синус, бөлу, бұрыш'],['Радиан','градус, пи, бұрыш'],['Парабола','график, квадрат, тармақ'],['Дискриминант','түбір, теңдеу, D'],['Төбе','парабола, нүкте, ең'],['Жорамал бірлік','i, минус бір, комплекс'],['Модуль','таңба, қашықтық, оң'],['Түйіндес сан','комплекс, таңба, минус'],['Масштаб','карта, қашықтық, кішірейту'],['Пропорция','қатынас, тең, крест'],['Пайыз','жүз, жеңілдік, бөлік'],['Алым','бөлшек, үсті, бөлім'],['Ортақ бөлім','бөлшек, қосу, бірдей'],['Жылдамдық','уақыт, жол, көлік'],['Теңдеу','x, шешу, тең'],['Функция','график, x, тәуелділік']];
+let deck=[],score=0,s=0,timer;
+function next(){if(!deck.length)deck=[...C].sort(()=>Math.random()-.5);const c=deck.pop();$('w').textContent=c[0];$('no').textContent='🚫 '+c[1].split(', ').join('\n🚫 ')}
+$('go').onclick=()=>{score=0;s=60;$('t').textContent=s;$('go').hidden=true;$('play').hidden=false;next();
+timer=setInterval(()=>{$('t').textContent=--s;if(!s){clearInterval(timer);$('w').textContent='⏰ Ұпай: '+score;$('no').textContent='Телефонды келесі командаға беріңіз.';$('play').hidden=true;$('go').hidden=false}},1000)};
+$('yes').onclick=()=>{score++;next()};
+$('skip').onclick=next;
+</script>
+</body>
+</html>
